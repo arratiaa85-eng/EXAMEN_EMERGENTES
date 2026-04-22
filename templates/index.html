@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header bg-primary text-white">
+        <h3>Productos</h3>
+        <a href="/nuevo" class="btn btn-light">+ Nuevo</a>
+    </div>
+    <div class="card-body">
+        <table class="table">
+            <thead>
+                <tr><th>ID</th><th>Nombre</th><th>Categoría</th><th>Precio</th><th>Stock</th><th>Acciones</th></tr>
+            </thead>
+            <tbody>
+                {% for p in productos %}
+                <tr>
+                    <td>{{ p.id }}</td>
+                    <td>{{ p.nombre }}</td>
+                    <td>{{ p.categoria }}</td>
+                    <td>${{ p.precio }}</td>
+                    <td>{{ p.stock }}</td>
+                    <td>
+                        <a href="/editar/{{ p.id }}" class="btn btn-warning">Editar</a>
+                        <a href="/eliminar/{{ p.id }}" class="btn btn-danger" onclick="return confirm('¿Eliminar?')">Eliminar</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
